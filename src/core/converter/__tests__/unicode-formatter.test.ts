@@ -10,10 +10,21 @@ import {
 
 describe('unicode-formatter', () => {
   describe('toBold', () => {
-    it('should convert text to Unicode bold', () => {
+    it('should convert text to Unicode bold (sans-serif)', () => {
       expect(toBold('Hello')).toBe('𝗛𝗲𝗹𝗹𝗼');
       expect(toBold('WORLD')).toBe('𝗪𝗢𝗥𝗟𝗗');
       expect(toBold('Test123')).toBe('𝗧𝗲𝘀𝘁𝟭𝟮𝟯');
+    });
+
+    it('should convert text to Unicode bold (serif)', () => {
+      expect(toBold('Hello', 'serif')).toBe('𝐇𝐞𝐥𝐥𝐨');
+      expect(toBold('WORLD', 'serif')).toBe('𝐖𝐎𝐑𝐋𝐃');
+      expect(toBold('Test123', 'serif')).toBe('𝐓𝐞𝐬𝐭𝟏𝟐𝟑');
+    });
+
+    it('should convert text to Unicode bold (script)', () => {
+      expect(toBold('Hello', 'script')).toBe('𝓗𝓮𝓵𝓵𝓸');
+      expect(toBold('WORLD', 'script')).toBe('𝓦𝓞𝓡𝓛𝓓');
     });
 
     it('should preserve spaces and punctuation', () => {
@@ -109,13 +120,28 @@ describe('unicode-formatter', () => {
   });
 
   describe('formatForLinkedIn', () => {
-    it('should convert markdown to LinkedIn-formatted text', () => {
+    it('should convert markdown to LinkedIn-formatted text (sans-serif)', () => {
       const input = '**Bold** and *italic* text\n- List item';
       const result = formatForLinkedIn(input);
 
       expect(result).toContain('𝗕𝗼𝗹𝗱');
       expect(result).toContain('𝘪𝘵𝘢𝘭𝘪𝘤');
       expect(result).toContain('• List item');
+    });
+
+    it('should convert markdown to LinkedIn-formatted text (serif)', () => {
+      const input = '**Bold** and *italic* text';
+      const result = formatForLinkedIn(input, 'serif');
+
+      expect(result).toContain('𝐁𝐨𝐥𝐝');
+      expect(result).toContain('𝑖𝑡𝑎𝑙𝑖𝑐');
+    });
+
+    it('should convert markdown to LinkedIn-formatted text (script)', () => {
+      const input = '**Bold** text';
+      const result = formatForLinkedIn(input, 'script');
+
+      expect(result).toContain('𝓑𝓸𝓵𝓭');
     });
 
     it('should normalize paragraph spacing', () => {

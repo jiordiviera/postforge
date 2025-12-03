@@ -7,28 +7,30 @@
 
 import type { PresetType, PresetResult } from './types';
 import { convertMarkdownToHtml } from './markdown';
-import { formatForLinkedIn } from './unicode-formatter';
+import { formatForLinkedIn, type UnicodeStyle } from './unicode-formatter';
 
 /**
  * Apply platform-specific preset transformation
  *
  * @param markdown - Input markdown
  * @param preset - Target platform
+ * @param style - Unicode style for formatting (sans-serif, serif, script)
  * @returns Transformed markdown and HTML with notes
  *
  * @example
  * ```ts
- * const result = await applyPreset('# Hello\nWorld', 'linkedin');
+ * const result = await applyPreset('# Hello\nWorld', 'linkedin', 'serif');
  * // result.notes: ['Normalized paragraph spacing']
  * ```
  */
 export async function applyPreset(
   markdown: string,
-  preset: PresetType
+  preset: PresetType,
+  style: UnicodeStyle = 'sans-serif'
 ): Promise<PresetResult> {
   switch (preset) {
     case 'linkedin':
-      return applyLinkedInPreset(markdown);
+      return applyLinkedInPreset(markdown, style);
     case 'whatsapp':
       return applyWhatsAppPreset(markdown);
     case 'email':
@@ -49,12 +51,13 @@ export async function applyPreset(
  * - Clean up extra spaces
  */
 async function applyLinkedInPreset(
-  markdown: string
+  markdown: string,
+  style: UnicodeStyle = 'sans-serif'
 ): Promise<PresetResult> {
   const notes: string[] = [];
 
-  // Use Unicode formatter for LinkedIn-compatible text
-  const processed = formatForLinkedIn(markdown);
+  // Use Unicode formatter for LinkedIn-compatible text with selected style
+  const processed = formatForLinkedIn(markdown, style);
 
   // For LinkedIn preview: show the actual text that will be copied (plain Unicode text)
   // Wrap in basic HTML for display, preserving line breaks

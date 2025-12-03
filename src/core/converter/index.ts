@@ -46,6 +46,7 @@ export async function convert(
     preprocess = { enabled: false, preserveCode: true },
     markdown = { gfm: true, sanitize: true, smartQuotes: true },
     preset,
+    style = 'sans-serif',
   } = options;
 
   // Layer 1: WhatsApp Preprocessing (optional)
@@ -60,7 +61,7 @@ export async function convert(
   // Layer 3: Platform Preset (optional)
   let presetResult;
   if (preset) {
-    presetResult = await applyPreset(processedMarkdown, preset);
+    presetResult = await applyPreset(processedMarkdown, preset, style);
     // Use preset HTML instead of basic conversion
     html = presetResult.html;
     processedMarkdown = presetResult.markdown;

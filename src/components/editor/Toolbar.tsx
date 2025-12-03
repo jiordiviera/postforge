@@ -62,7 +62,7 @@ export function Toolbar({ onInsert }: ToolbarProps) {
   return (
     <TooltipProvider>
       <div
-        className="flex items-center gap-1 px-4 py-2 border-b bg-background"
+        className="flex items-center gap-0.5 sm:gap-1 px-2 sm:px-4 py-1.5 sm:py-2 border-b bg-background overflow-x-auto scrollbar-hidden"
         role="toolbar"
         aria-label="Formatting toolbar"
       >
@@ -75,9 +75,9 @@ export function Toolbar({ onInsert }: ToolbarProps) {
                   size="sm"
                   onClick={() => onInsert(tool.before, tool.after)}
                   aria-label={tool.label}
-                  className="h-8 w-8 p-0"
+                  className="h-7 w-7 sm:h-8 sm:w-8 p-0 shrink-0"
                 >
-                  <tool.icon className="h-4 w-4" />
+                  <tool.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -91,7 +91,7 @@ export function Toolbar({ onInsert }: ToolbarProps) {
                 </p>
               </TooltipContent>
             </Tooltip>
-            {index === 2 && <Separator orientation="vertical" className="mx-1 h-6" />}
+            {index === 2 && <Separator orientation="vertical" className="mx-0.5 sm:mx-1 h-5 sm:h-6" />}
           </div>
         ))}
       </div>

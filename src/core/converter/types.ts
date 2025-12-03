@@ -106,6 +106,12 @@ export interface ConverterOptions {
    * Type de preset à appliquer (optionnel)
    */
   preset?: PresetType;
+
+  /**
+   * Style Unicode pour le formatage (sans-serif, serif, script)
+   * @default 'sans-serif'
+   */
+  style?: 'sans-serif' | 'serif' | 'script';
 }
 
 /**
